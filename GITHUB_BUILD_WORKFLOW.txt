@@ -1,0 +1,5 @@
+GitHub Actions workflow is included at:
+.github/workflows/android.yml
+
+For a repository containing this project at its root, place the Android project files in a folder named NGA-Launcher/ and place .github/ at the repository root.
+The workflow builds app/build/outputs/apk/debug/app-debug.apk and uploads it as an artifact named NGA-Launcher-debug-apk.
