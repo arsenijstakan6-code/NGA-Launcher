@@ -26,7 +26,7 @@ jobs:
       - name: Extract project
         run: unzip -q NGA-Launcher-1.zip -d extracted
 
-      - name: Fix Kotlin plugin conflict
+      - name: Fix Android project
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -41,9 +41,13 @@ jobs:
               '\n',
               s
           )
+          s = s.replace(
+              'androidx.core:core:1.19.1',
+              'androidx.core:core:1.17.0'
+          )
 
           p.write_text(s)
-          print("Kotlin plugin conflict fixed")
+          print("Project configuration fixed")
           PY
 
       - name: Build APK
